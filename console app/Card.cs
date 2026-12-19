@@ -8,15 +8,16 @@ namespace vortex
 {
     public class Card
     {
-        private bool _isSpecial;
-        private NormalCardType? _normalType = null;
-        private SpecialCardType? _specialType = null;
-        private int _maxHp;
-        private int _currentHp;
-        private List<Ability> _abilities;
-        private string _name;
+        public bool _isSpecial;
+        public NormalCardType _normalType;
+        public SpecialCardType _specialType;
+        public int _maxHp;
+        public int _currentHp;
+        public uint _shield;
+        public List<Ability> _abilities;
+        public string _name;
 
-        public Card(bool type, int maxHp, int currentHp, NormalCardType normalType, List<Ability> abilities, string name)
+        public Card(bool type, int maxHp, int currentHp, int shield, NormalCardType normalType, List<Ability> abilities, string name)
         {
             _maxHp = maxHp;
             _currentHp = currentHp;
@@ -25,7 +26,7 @@ namespace vortex
             _normalType = normalType;
             _isSpecial = false;
         }
-        public Card(bool type, int maxHp, int currentHp, SpecialCardType specialType, List<Ability> abilities, string name)
+        public Card(bool type, int maxHp, int currentHp, int shield, SpecialCardType specialType, List<Ability> abilities, string name)
         {
             _maxHp = maxHp;
             _currentHp = currentHp;

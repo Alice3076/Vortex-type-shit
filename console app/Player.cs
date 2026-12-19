@@ -8,27 +8,60 @@ namespace vortex
 {
     public class Player
     {
-        public List<Card> _hand;
-        public List<Card> _board;
+        private List<Card> _hand = new();
+        public List<Card> _board { get; } = new();
+        public uint _boardSize;
 
         public uint _money;
         public uint _nbTurnActions;
-        public bool _playerTurn;
+        public bool _isPlayerTurn;
 
-        private void CallADestiny()
+        public Player(uint startingMoney = 0, uint actionsPerTurn = 0)
+        {
+            _hand = new List<Card>();
+            _board = new List<Card>();
+            _money = startingMoney;
+            _nbTurnActions = actionsPerTurn;
+            _isPlayerTurn = false;
+            _boardSize = 3;
+        }
+        public void startTurn()
+        {
+            _nbTurnActions = 1;
+            _isPlayerTurn = true;
+        }
+        public void endTurn()
+        {
+            foreach (Card card in _hand)
+            {
+                foreach (Ability ability in card._abilities)
+                {
+                    if (ability._currentCooldown > 1)
+                    {
+                        ability._currentCooldown--;
+                    }
+                }
+            }
+            _isPlayerTurn = false;
+        }
+        public void RollDestiny()
         {
 
         }
-        private void freeAction(Ability ability)
+        public void freeAction(Ability ability)
         {
-            if (ability.isColored() && !ability.usedFreeAction())
+            if (ability._colored && !ability._usedFreeAction)
             {
                 ability.ActiveAbility();
             }
         }
-        private void turnAction(Ability ability)
+        public void turnAction(Ability ability)
         {
-            ability.ActiveAbility();
+            if (_nbTurnActions > 0)
+            {
+                ability.ActiveAbility();
+                _nbTurnActions--;
+            }
         }
 
     }

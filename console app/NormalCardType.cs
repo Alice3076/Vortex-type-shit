@@ -16,6 +16,6 @@ namespace vortex
         Metal,
         SpectrePsy,
         Lumiere,
-        Tenebre,
+        Tenebre
     }
 }
