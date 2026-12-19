@@ -25,7 +25,11 @@ namespace vortex
             _isPlayerTurn = false;
             _boardSize = 3;
         }
-
+        public void startTurn()
+        {
+            _nbTurnActions = 1;
+            _isPlayerTurn = true;
+        }
         public void endTurn()
         {
             foreach (Card card in _hand)
